@@ -140,4 +140,4 @@ packaging/              # desktop file + package manifests/scripts
 
 ## License
 
-MIT (project distribution).
+WTFPL
