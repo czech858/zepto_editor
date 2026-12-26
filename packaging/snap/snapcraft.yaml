@@ -1,0 +1,29 @@
+name: zepto
+base: core24
+version: '0.1.0'
+summary: Tiny portable monolithic TUI text editor
+description: |
+  Zepto is a single-file C TUI editor with save/load/find/replace/grep,
+  raw-byte encoding-safe file I/O, and configurable keybindings via zepto.conf.
+
+grade: stable
+confinement: strict
+
+apps:
+  zepto:
+    command: usr/bin/zepto
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  zepto:
+    plugin: nil
+    source: .
+    build-packages:
+      - gcc
+    override-build: |
+      cc -std=c99 -Wall -Wextra -pedantic -O2 -o zepto zepto.c
+      install -Dm755 zepto $SNAPCRAFT_PART_INSTALL/usr/bin/zepto
+      install -Dm644 zepto.conf $SNAPCRAFT_PART_INSTALL/etc/zepto/zepto.conf
+      install -Dm644 packaging/linux/zepto.desktop $SNAPCRAFT_PART_INSTALL/usr/share/applications/zepto.desktop

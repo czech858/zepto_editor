@@ -1,0 +1,191 @@
+.TH ZEPTO 1 "2026-12-26" "zepto 0.1.0" "User Commands"
+.SH NAME
+zepto \- a tiny, portable, monolithic TUI text editor
+.SH SYNOPSIS
+.B zepto
+.RI [ file ]
+.br
+.B zepto
+.BR --help | --version
+.SH DESCRIPTION
+.B zepto
+is a small, single-file C text editor for terminals.
+It is designed to be portable and simple: it runs as a TUI, uses minimal dependencies,
+and stores file contents as raw bytes by default so any text encoding can be opened and saved
+without unwanted conversion.
+.PP
+Zepto provides the core editing workflow: open/load, edit, find, find/replace, grep, save,
+save-as, and exit with an unsaved-changes prompt.
+.SH OPTIONS
+.TP
+.BR -h ", " --help
+Show brief usage.
+.TP
+.BR -v ", " --version
+Show version.
+.SH USER INTERFACE
+The interface is intentionally minimal:
+.TP
+.B Title bar
+Shows app name, file name, modified marker, encoding, line/column.
+.TP
+.B Command bar
+Clickable (in mouse-capable terminals) / function-key commands:
+F1 Save, F2 Save As, F3 Open, F4 Find, F5 Replace, F6 Grep, F7 Exit, F8 Help.
+.TP
+.B Edit area
+Main text buffer.
+.TP
+.B Status/message line
+Shows state and prompts.
+.SH COMMANDS
+Default keybindings (can be changed in
+.BR zepto.conf ):
+.TP
+.B F1 (key_save)
+Save. If the buffer has a file name, overwrite that file.
+If unnamed, save to
+.I default_save_dir
+as
+.IR untitled_YYYYMMDD_HHMMSS.txt .
+.TP
+.B F2 (key_saveas)
+Save As. Tries the system file picker in save mode (zenity/kdialog/yad when available).
+If no picker is available, prompts for a path.
+The prompt accepts encoding flags:
+.RS
+.PP
+.nf
+/path/to/file.txt -e utf-8
+/path/to/file.txt --encoding=latin1
+.fi
+.RE
+.TP
+.B F3 (key_load)
+Open/Load. Tries the system file picker in open mode.
+If no picker is available, prompts for a path.
+The prompt also accepts
+.BR -e " / " --encoding= .
+If the current buffer is modified, Zepto asks whether to save first (y/n/c).
+.TP
+.B F4 (key_find)
+Find next occurrence (wraps).
+.TP
+.B F5 (key_replace)
+Find and replace interactively (y/n/a/q).
+.TP
+.B F6 (key_grep)
+Grep/search the current buffer and show a selectable match list. Enter jumps.
+.TP
+.B F7 (key_exit)
+Exit. If modified, prompts to save (y/n/c).
+.TP
+.B F8 (key_help)
+Open the built-in help screen. The help screen shows the full manual summary and the
+.I current
+keybindings loaded from configuration.
+.SH KEYBINDINGS
+Default movement bindings (configurable):
+.TP
+.B key_up / key_down / key_left / key_right
+Arrow movement.
+.TP
+.B key_home / key_end
+Line start/end.
+.TP
+.B key_pgup / key_pgdn
+Page up/down.
+.TP
+.B key_word_left / key_word_right
+Word movement (advanced; default Ctrl+Left/Ctrl+Right).
+.TP
+.B key_top / key_bottom
+Start/end of buffer (advanced; default Ctrl+Home/Ctrl+End).
+.PP
+Built-in shortcuts:
+.BR Ctrl-S " (save), " Ctrl-F " (find), " Ctrl-G " (grep), " Ctrl-Q " (quit)."
+.SH ENCODINGS
+Zepto is encoding-safe by default.
+.TP
+.B raw
+Default. Bytes are preserved exactly.
+.TP
+.B utf-8, ascii
+Pass-through.
+.TP
+.B latin1
+Best-effort conversion.
+.TP
+.B utf-16le, utf-16be
+Best-effort conversion (BOM handled on load; BOM written on save for UTF-16 output).
+.PP
+Select encoding in Save As / Load prompt with
+.BR -e " <encoding>" .
+.SH CONFIGURATION
+Zepto reads configuration files in this order (later overrides earlier):
+.PP
+.nf
+/etc/zepto/zepto.conf
+~/.config/zepto/zepto.conf
+~/.zeptorc
+./zepto.conf
+.fi
+.PP
+Format:
+.RI key = value
+, one per line.
+Lines starting with
+.B #
+are comments.
+.SS Main options
+.TP
+.B default_save_dir
+Directory for unnamed saves (default: current/home).
+.TP
+.B default_open_dir
+Default open directory.
+.TP
+.B documents_dir
+Fallback documents directory.
+.TP
+.B default_encoding
+raw|utf-8|ascii|latin1|utf-16le|utf-16be
+.TP
+.B tab_stop
+Tab width (1-15).
+.TP
+.B mouse
+true/false.
+.TP
+.B show_line_numbers
+true/false.
+.TP
+.B file_picker
+auto|zenity|kdialog|yad|none.
+.SS Keybinding options
+Command keys:
+.BR key_save ", " key_saveas ", " key_load ", " key_find ", " key_replace ", " key_grep ", " key_exit ", " key_help .
+.PP
+Movement keys:
+.BR key_up ", " key_down ", " key_left ", " key_right ", " key_home ", " key_end ", " key_pgup ", " key_pgdn ", " key_word_left ", " key_word_right ", " key_top ", " key_bottom .
+.SH FILES
+.TP
+.I /etc/zepto/zepto.conf
+System-wide configuration.
+.TP
+.I ~/.config/zepto/zepto.conf
+User configuration.
+.TP
+.I ./zepto.conf
+Local/project configuration.
+.SH EXAMPLES
+.TP
+Open a file:
+.B zepto notes.txt
+.TP
+Save As with encoding flag in prompt:
+.B report.txt -e utf-8
+.SH AUTHOR
+Built as a small portable monolithic C project.
+.SH LICENSE
+MIT (see project distribution).

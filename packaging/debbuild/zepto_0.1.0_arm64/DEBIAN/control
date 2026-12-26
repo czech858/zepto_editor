@@ -1,0 +1,11 @@
+Package: zepto
+Version: 0.1.0
+Section: editors
+Priority: optional
+Architecture: arm64
+Maintainer: DietPi <dietpi@local>
+Depends: libc6
+Recommends: zenity | kdialog | yad
+Description: Tiny portable monolithic TUI text editor
+ Zepto is a single-file C TUI editor with save/load/find/replace/grep,
+ raw-byte encoding-safe file I/O, and configurable keybindings via zepto.conf.

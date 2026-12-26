@@ -1,0 +1,26 @@
+# Maintainer: Zepto Maintainer <zepto@example.com>
+pkgname=zepto
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Tiny portable monolithic TUI text editor"
+arch=('x86_64' 'aarch64' 'armv7h')
+url="https://example.invalid/zepto"
+license=('MIT')
+depends=('glibc')
+optdepends=('zenity: file picker dialog' 'kdialog: file picker dialog' 'yad: file picker dialog')
+source=("${pkgname}-${pkgver}-src.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  cc -std=c99 -Wall -Wextra -pedantic -O2 -o zepto zepto.c
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  install -Dm755 zepto "${pkgdir}/usr/bin/zepto"
+  install -Dm644 zepto.conf "${pkgdir}/etc/zepto/zepto.conf"
+  install -Dm644 packaging/linux/zepto.desktop "${pkgdir}/usr/share/applications/zepto.desktop"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/zepto/README.md"
+  install -Dm644 docs/zepto.1 "${pkgdir}/usr/share/man/man1/zepto.1"
+}

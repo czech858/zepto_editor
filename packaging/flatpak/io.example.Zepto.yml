@@ -1,0 +1,20 @@
+app-id: io.example.Zepto
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: zepto
+finish-args:
+  - --filesystem=home
+  - --share=ipc
+  - --socket=tty
+modules:
+  - name: zepto
+    buildsystem: simple
+    build-commands:
+      - cc -std=c99 -Wall -Wextra -pedantic -O2 -o zepto zepto.c
+      - install -Dm755 zepto /app/bin/zepto
+      - install -Dm644 zepto.conf /app/etc/zepto/zepto.conf
+      - install -Dm644 packaging/linux/zepto.desktop /app/share/applications/io.example.Zepto.desktop
+    sources:
+      - type: dir
+        path: ../..
